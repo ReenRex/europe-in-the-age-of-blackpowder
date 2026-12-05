@@ -39,6 +39,22 @@ window.MAPS = [
     scale: "1:28,800"
   },
 
+  {
+    country: "CZE",
+    year: "1836-52",
+    title: "2nd Military Survey – Bohemia",
+    link: "https://geolab.cz/en/old-maps/2vm-ce",
+    scale: "1:28,800"
+  },
+
+  {
+    country: "CZE",
+    year: "1836-52",
+    title: "2nd Military Survey – Moravia",
+    link: "https://geolab.cz/en/old-maps/2vm-mo",
+    scale: "1:28,800"
+  },
+
   /* ---- Your maps go above this line ---- */
 
 ];
