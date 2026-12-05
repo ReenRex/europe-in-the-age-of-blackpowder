@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maps – Europe in the Age of Blackpowder</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Left-hand menu: the same on every page -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <a class="site-name" href="index.html">Europe in the Age of Blackpowder</a>
+        <nav aria-label="Main menu">
+          <ul>
+            <li><a href="maps.html" aria-current="page">Maps</a></li>
+            <li><a href="articles.html">Articles</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content map-page">
+      <h1>Maps</h1>
+      <p>Drag to move around the map. Scroll, pinch or use the + and − buttons to zoom.
+        Hover over or tap a country to see its name.</p>
+
+      <div id="map" role="region" aria-label="Map of present-day countries"></div>
+    </main>
+
+  </div>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="data/countries.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+/* ============================================================
+   Europe in the Age of Blackpowder — site style
+   Plain, wiki-like: white background, black serif text, blue links.
+   ============================================================ */
+
+:root {
+  --text: #111111;
+  --muted: #555555;
+  --line: #a2a9b1;          /* rules under headings, sidebar edge */
+  --link: #0645ad;          /* classic wiki blue */
+  --link-visited: #5a3696;  /* visited links turn purple */
+  --serif: Georgia, "Linux Libertine", "Times New Roman", Times, serif;
+  --sidebar-width: 13rem;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ---------- Links ---------- */
+
+a { color: var(--link); text-decoration: none; }
+a:visited { color: var(--link-visited); }
+a:hover, a:focus { text-decoration: underline; }
+
+/* ---------- Page layout: sidebar on the left, content on the right ---------- */
+
+.page {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  border-right: 1px solid var(--line);
+  padding: 1.5rem 1.25rem;
+}
+
+.sidebar-inner {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.site-name {
+  display: block;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+.site-name:visited { color: var(--text); }
+.site-name:hover { text-decoration: none; }
+
+.sidebar nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sidebar nav li { margin: 0 0 0.4rem; }
+
+/* The page you are on is shown in black, not as a link colour */
+.sidebar nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: bold;
+}
+
+.content {
+  padding: 1.5rem 2.5rem 3rem;
+  min-width: 0;
+}
+
+/* Text pages keep a comfortable reading width */
+.content.reading { max-width: 52rem; }
+
+/* ---------- Headings ---------- */
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: normal;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 1.5rem 0 0.5rem;
+}
+
+p { margin: 0 0 1rem; }
+
+.note { color: var(--muted); font-style: italic; }
+
+/* ---------- Maps page ---------- */
+
+.content.map-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-bottom: 1.5rem;
+}
+
+.content.map-page > p { flex: 0 0 auto; }
+
+#map {
+  flex: 1 1 auto;
+  min-height: 420px;
+  border: 1px solid var(--line);
+}
+
+/* Leaflet map: sea colour, serif text */
+.leaflet-container {
+  background: #e4ebef;
+  font-family: var(--serif);
+}
+
+.leaflet-tooltip.country-name {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.15rem 0.5rem;
+}
+
+/* ---------- Phones and narrow windows ---------- */
+
+@media (max-width: 720px) {
+  .page { display: block; }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 1rem;
+  }
+
+  .sidebar-inner {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .site-name { margin: 0; }
+
+  .sidebar nav ul { display: flex; gap: 1.25rem; }
+  .sidebar nav li { margin: 0; }
+
+  .content { padding: 1rem 1rem 2rem; }
+
+  .content.map-page { height: auto; }
+  #map { height: 70vh; min-height: 320px; }
+
+  h1 { font-size: 1.6rem; }
+}
