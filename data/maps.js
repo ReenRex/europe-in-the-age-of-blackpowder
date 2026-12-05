@@ -31,6 +31,14 @@ window.MAPS = [
     scale: "1:28,800"
   },
 
+  {
+    country: "CZE",
+    year: "1764-68; revised 1780-83",
+    title: "1st Military Survey – Moravia",
+    link: "https://geolab.cz/en/old-maps/1vm-mo",
+    scale: "1:28,800"
+  },
+
   /* ---- Your maps go above this line ---- */
 
 ];
