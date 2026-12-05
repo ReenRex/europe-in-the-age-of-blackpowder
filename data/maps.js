@@ -1,0 +1,55 @@
+/* ============================================================
+   THE MAP LIST
+   Every historical map on the site goes in here, one entry each.
+
+   To add a map, copy this block, paste it inside the [ ] below,
+   and fill it in:
+
+    {
+      country: "CZE",
+      year: 1720,
+      title: "Title of the map",
+      link: "https://...",
+      by: "Mapmaker's name",
+      source: "Library or collection"
+    },
+
+   - country: the 3-letter code of the present-day country it shows
+              (list of codes at the bottom of this file).
+              For a map covering several countries, list them all:
+              country: ["CZE", "SVK", "AUT"],
+   - year:    a number, e.g. 1720. For an approximate date you can
+              write it in quotes, e.g. "c. 1720"; it is still sorted by 1720.
+   - title:   the map's title, in quotes.
+   - link:    the full web address of the map, in quotes.
+   - by, source: optional. Delete those lines if you don't need them.
+
+   Keep the comma after each closing } and the quotes around text.
+   Order doesn't matter: each country's list is sorted by year automatically.
+   ============================================================ */
+
+window.MAPS = [
+
+  /* ---- Your maps go below this line ---- */
+
+
+
+  /* ---- Your maps go above this line ---- */
+
+];
+
+/* Country codes (Europe and neighbours):
+   ALB Albania          AND Andorra          ARM Armenia          AUT Austria
+   AZE Azerbaijan       BLR Belarus          BEL Belgium          BIH Bosnia and Herzegovina
+   BGR Bulgaria         HRV Croatia          CYP Cyprus           CZE Czechia
+   DNK Denmark          EST Estonia          FIN Finland          FRA France
+   GEO Georgia          DEU Germany          GRC Greece           HUN Hungary
+   ISL Iceland          IRL Ireland          ITA Italy            KOS Kosovo
+   LVA Latvia           LIE Liechtenstein    LTU Lithuania        LUX Luxembourg
+   MLT Malta            MDA Moldova          MCO Monaco           MNE Montenegro
+   NLD Netherlands      MKD North Macedonia  NOR Norway           POL Poland
+   PRT Portugal         ROU Romania          RUS Russia           SMR San Marino
+   SRB Serbia           SVK Slovakia         SVN Slovenia         ESP Spain
+   SWE Sweden           CHE Switzerland      TUR Turkey           UKR Ukraine
+   GBR United Kingdom   VAT Vatican City
+*/
