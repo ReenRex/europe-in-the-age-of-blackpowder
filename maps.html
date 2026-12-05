@@ -26,10 +26,21 @@
 
     <main class="content map-page">
       <h1>Maps</h1>
-      <p>Drag to move around the map. Scroll, pinch or use the + and − buttons to zoom.
-        Hover over or tap a country to see its name.</p>
+      <p>Click a country to see a list of its maps, oldest first.
+        Drag to move around; scroll, pinch or use + and − to zoom.</p>
 
-      <div id="map" role="region" aria-label="Map of present-day countries"></div>
+      <div class="map-area">
+        <div id="map" role="region" aria-label="Map of present-day countries"></div>
+
+        <!-- Right-hand panel: filled in by js/map.js when you click a country -->
+        <aside id="map-panel" class="map-panel" hidden aria-labelledby="panel-title">
+          <div class="panel-head">
+            <h2 id="panel-title"></h2>
+            <button type="button" id="panel-close" class="panel-close" aria-label="Close the list">×</button>
+          </div>
+          <div id="panel-body" aria-live="polite"></div>
+        </aside>
+      </div>
     </main>
 
   </div>
@@ -38,6 +49,7 @@
   <script src="lib/maplibre/maplibre-gl.js"></script>
   <script src="lib/maplibre-gl-leaflet/leaflet-maplibre-gl.js"></script>
   <script src="data/countries.js"></script>
+  <script src="data/maps.js"></script>
   <script src="js/map.js"></script>
 </body>
 </html>
