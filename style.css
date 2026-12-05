@@ -125,11 +125,89 @@ p { margin: 0 0 1rem; }
 
 .content.map-page > p { flex: 0 0 auto; }
 
+/* The map and the right-hand list of maps sit side by side */
+.map-area {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 420px;
+}
+
 #map {
   flex: 1 1 auto;
-  min-height: 420px;
+  min-width: 0;
   border: 1px solid var(--line);
 }
+
+.map-panel {
+  flex: 0 0 22rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-left: none;
+  padding: 0.75rem 1.25rem 1rem;
+  background: #ffffff;
+}
+.map-panel[hidden] { display: none; }
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.5rem;
+}
+
+.panel-head h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 1.5rem;
+}
+
+.panel-close {
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+}
+.panel-close:hover, .panel-close:focus-visible { color: var(--text); }
+
+.panel-count {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.map-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* One map in the list: year on the left, title and details on the right */
+.map-list li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  column-gap: 0.6rem;
+  padding: 0.45rem 0;
+  line-height: 1.4;
+  border-bottom: 1px solid #eaecf0;
+}
+.map-list li:last-child { border-bottom: none; }
+
+.map-year { font-variant-numeric: tabular-nums; }
+
+.map-meta {
+  grid-column: 2;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.panel-empty { color: var(--muted); font-style: italic; }
 
 /* Leaflet map: background shown while the map loads, serif text */
 .leaflet-container {
@@ -137,8 +215,10 @@ p { margin: 0 0 1rem; }
   font-family: var(--serif);
 }
 
-/* No black focus ring when the map is clicked (it still shows for keyboard users) */
-.leaflet-container:focus:not(:focus-visible) { outline: none; }
+/* No focus ring when the map is clicked; a blue one when it is reached with the Tab key
+   (js/map.js adds the "using-keyboard" class) */
+.leaflet-container:focus { outline: none; }
+body.using-keyboard .leaflet-container:focus { outline: 2px solid var(--link); outline-offset: -2px; }
 
 .leaflet-tooltip.country-name {
   font-family: var(--serif);
@@ -178,7 +258,14 @@ p { margin: 0 0 1rem; }
   .content { padding: 1rem 1rem 2rem; }
 
   .content.map-page { height: auto; }
-  #map { height: 70vh; min-height: 320px; }
+  .map-area { flex-direction: column; }
+  #map { height: 60vh; min-height: 320px; flex: 0 0 auto; }
+  .map-panel {
+    flex: 0 0 auto;
+    border-left: 1px solid var(--line);
+    border-top: none;
+    overflow-y: visible;
+  }
 
   h1 { font-size: 1.6rem; }
 }
