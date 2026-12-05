@@ -1,81 +1,53 @@
 /* ============================================================
-   Maps page: an interactive world map.
-   Background: OpenFreeMap, "Liberty" style (free, no key needed), drawn with MapLibre.
-   On top: present-day country shapes from data/countries.js. They are invisible
-   until you point at a country, and will later be what you click on.
+   THE MAP LIST
+   Every historical map on the site goes in here, one entry each.
+
+   To add a map, copy this block, paste it inside the [ ] below,
+   and fill it in:
+
+    {
+      country: "CZE",
+      year: 1764-68; updated 1780-83,
+      title: "1st Military Survey – Bohemia",
+      link: "https://geolab.cz/en/old-maps/1vm-ce",
+    },
+
+   - country: the 3-letter code of the present-day country it shows
+              (list of codes at the bottom of this file).
+              For a map covering several countries, list them all:
+              country: ["CZE", "SVK", "AUT"],
+   - year:    a number, e.g. 1720. For an approximate date you can
+              write it in quotes, e.g. "c. 1720"; it is still sorted by 1720.
+   - title:   the map's title, in quotes.
+   - link:    the full web address of the map, in quotes.
+   - by, source: optional. Delete those lines if you don't need them.
+
+   Keep the comma after each closing } and the quotes around text.
+   Order doesn't matter: each country's list is sorted by year automatically.
    ============================================================ */
 
-(function () {
-  // Country shapes are invisible until you point at one
-  var hiddenStyle = {
-    stroke: true,
-    opacity: 0,        // no outline
-    fill: true,
-    fillOpacity: 0     // no fill (but still there to catch the pointer)
-  };
+window.MAPS = [
 
-  // How a country looks when you point at it (zoomed out)
-  var hoverStyle = {
-    color: "#0645ad",  // the site's link blue
-    weight: 2,
-    opacity: 1,
-    fillColor: "#0645ad",
-    fillOpacity: 0.12
-  };
+  /* ---- Your maps go below this line ---- */
 
-  // When zoomed right in, the simplified country shapes are too rough to draw
-  // over the detailed map, so only the name label is shown.
-  var OUTLINE_MAX_ZOOM = 8;
 
-  var map = L.map("map", {
-    preferCanvas: true,      // draws the country shapes quickly
-    minZoom: 2,
-    maxZoom: 18,
-    worldCopyJump: false,
-    maxBounds: [[-85, -200], [85, 200]],  // stop people panning off into empty space
-    maxBoundsViscosity: 1.0
-  });
 
-  // Background map. Its credit line (OpenFreeMap, OpenMapTiles, OpenStreetMap)
-  // is added to the bottom corner automatically.
-  L.maplibreGL({
-    style: "https://tiles.openfreemap.org/styles/liberty"
-  }).addTo(map);
+  /* ---- Your maps go above this line ---- */
 
-  // Country shapes
-  var countries = L.geoJSON(window.COUNTRIES, {
-    style: hiddenStyle,
-    onEachFeature: function (feature, layer) {
-      layer.bindTooltip(feature.properties.name, {
-        sticky: true,               // the label follows the pointer
-        direction: "top",
-        offset: [0, -8],
-        className: "country-name"
-      });
+];
 
-      layer.on("mouseover", function () {
-        if (map.getZoom() <= OUTLINE_MAX_ZOOM) {
-          layer.setStyle(hoverStyle);
-          layer.bringToFront();
-        }
-      });
-      layer.on("mouseout", function () {
-        countries.resetStyle(layer);
-      });
-    }
-  }).addTo(map);
-
-  // If you zoom in while a country is highlighted, remove the highlight
-  map.on("zoomend", function () {
-    if (map.getZoom() > OUTLINE_MAX_ZOOM) {
-      countries.eachLayer(function (layer) { countries.resetStyle(layer); });
-    }
-  });
-
-  // Start with Europe in view
-  map.fitBounds([[36, -10], [64, 40]]);
-
-  map.attributionControl.addAttribution(
-    'Country outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a>'
-  );
-})();
+/* Country codes (Europe and neighbours):
+   ALB Albania          AND Andorra          ARM Armenia          AUT Austria
+   AZE Azerbaijan       BLR Belarus          BEL Belgium          BIH Bosnia and Herzegovina
+   BGR Bulgaria         HRV Croatia          CYP Cyprus           CZE Czechia
+   DNK Denmark          EST Estonia          FIN Finland          FRA France
+   GEO Georgia          DEU Germany          GRC Greece           HUN Hungary
+   ISL Iceland          IRL Ireland          ITA Italy            KOS Kosovo
+   LVA Latvia           LIE Liechtenstein    LTU Lithuania        LUX Luxembourg
+   MLT Malta            MDA Moldova          MCO Monaco           MNE Montenegro
+   NLD Netherlands      MKD North Macedonia  NOR Norway           POL Poland
+   PRT Portugal         ROU Romania          RUS Russia           SMR San Marino
+   SRB Serbia           SVK Slovakia         SVN Slovenia         ESP Spain
+   SWE Sweden           CHE Switzerland      TUR Turkey           UKR Ukraine
+   GBR United Kingdom   VAT Vatican City
+*/
