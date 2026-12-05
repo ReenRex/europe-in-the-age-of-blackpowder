@@ -5,14 +5,13 @@
    To add a map, copy this block, paste it inside the [ ] below,
    and fill it in:
 
-    {
-      country: "CZE",
-      year: 1720,
-      title: "Title of the map",
-      link: "https://...",
-      by: "Mapmaker's name",
-      source: "Library or collection"
-    },
+  {
+    country: "CZE",
+    year: "1764-68; revised 1780-83",
+    title: "1st Military Survey – Bohemia",
+    link: "https://geolab.cz/en/old-maps/1vm-ce",
+    scale: "1:28,800"
+  },
 
    - country: the 3-letter code of the present-day country it shows
               (list of codes at the bottom of this file).
