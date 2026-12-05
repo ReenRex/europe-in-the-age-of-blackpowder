@@ -20,5 +20,6 @@ The background map comes from [OpenFreeMap](https://openfreemap.org) ("Liberty" 
 
 ## Editing
 
+- To add a map, open `data/maps.js` and add an entry between the "Your maps go below/above this line" comments. Instructions are at the top of that file.
 - To change the home page text, edit `index.html` between the `PLACEHOLDER` comments.
 - The left-hand menu is copied into each page. If you add a menu item, add it to every page.
