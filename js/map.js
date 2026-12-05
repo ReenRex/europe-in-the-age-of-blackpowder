@@ -1,6 +1,6 @@
 /* ============================================================
    Maps page: an interactive world map.
-   Background: OpenTopoMap (topographic map tiles, loaded from opentopomap.org).
+   Background: OpenFreeMap, "Liberty" style (free, no key needed), drawn with MapLibre.
    On top: present-day country shapes from data/countries.js. They are invisible
    until you point at a country, and will later be what you click on.
    ============================================================ */
@@ -30,21 +30,16 @@
   var map = L.map("map", {
     preferCanvas: true,      // draws the country shapes quickly
     minZoom: 2,
-    maxZoom: 17,
+    maxZoom: 18,
     worldCopyJump: false,
     maxBounds: [[-85, -200], [85, 200]],  // stop people panning off into empty space
     maxBoundsViscosity: 1.0
   });
 
-  // Background map
-  L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-    subdomains: ["a", "b", "c"],
-    maxZoom: 17,
-    attribution:
-      'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
-      '<a href="http://viewfinderpanoramas.org">SRTM</a> | ' +
-      'Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> ' +
-      '(<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
+  // Background map. Its credit line (OpenFreeMap, OpenMapTiles, OpenStreetMap)
+  // is added to the bottom corner automatically.
+  L.maplibreGL({
+    style: "https://tiles.openfreemap.org/styles/liberty"
   }).addTo(map);
 
   // Country shapes

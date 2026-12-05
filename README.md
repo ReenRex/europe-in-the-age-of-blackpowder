@@ -13,6 +13,10 @@ A plain HTML website for links to maps of Europe from the 18th and 19th centurie
 | `js/map.js` | The code that draws the interactive map |
 | `data/countries.js` | Present-day country borders (Natural Earth, public domain) |
 | `lib/leaflet/` | Leaflet, the free map library the map uses (BSD licence) |
+| `lib/maplibre/` | MapLibre, which draws the background map (BSD licence) |
+| `lib/maplibre-gl-leaflet/` | Small plugin that lets Leaflet show the MapLibre background (ISC licence) |
+
+The background map comes from [OpenFreeMap](https://openfreemap.org) ("Liberty" style), which is free and needs no account or key.
 
 ## Editing
 

@@ -131,11 +131,14 @@ p { margin: 0 0 1rem; }
   border: 1px solid var(--line);
 }
 
-/* Leaflet map: sea colour, serif text */
+/* Leaflet map: background shown while the map loads, serif text */
 .leaflet-container {
   background: #e4ebef;
   font-family: var(--serif);
 }
+
+/* No black focus ring when the map is clicked (it still shows for keyboard users) */
+.leaflet-container:focus:not(:focus-visible) { outline: none; }
 
 .leaflet-tooltip.country-name {
   font-family: var(--serif);
