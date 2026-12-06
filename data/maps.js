@@ -40,13 +40,12 @@ window.MAPS = [
 
   /* ---- Your maps go below this line ---- */
 
-  {
+   {
     country: "CZE",
     year: "1764-68; revised 1780-83",
     title: "1st Military Survey – Bohemia",
     link: "https://geolab.cz/en/old-maps/1vm-ce",
-    scale: "1:28,800",
-    area: "Bohemia"
+    scale: "1:28,800"
   },
 
   {
@@ -54,8 +53,15 @@ window.MAPS = [
     year: "1764-68; revised 1780-83",
     title: "1st Military Survey – Moravia",
     link: "https://geolab.cz/en/old-maps/1vm-mo",
-    scale: "1:28,800",
-    area: "Moravia"
+    scale: "1:28,800"
+  },
+
+  {
+    country: ["CZE", "POL"],
+    year: "1764-68; revised 1780-83",
+    title: "1st Military Survey – Silesia",
+    link: "https://geolab.cz/en/old-maps/1vm-sl",
+    scale: "1:28,800"
   },
 
   {
@@ -63,8 +69,7 @@ window.MAPS = [
     year: "1836-52",
     title: "2nd Military Survey – Bohemia",
     link: "https://geolab.cz/en/old-maps/2vm-ce",
-    scale: "1:28,800",
-    area: "Bohemia"
+    scale: "1:28,800"
   },
 
   {
@@ -72,8 +77,7 @@ window.MAPS = [
     year: "1836-52",
     title: "2nd Military Survey – Moravia",
     link: "https://geolab.cz/en/old-maps/2vm-mo",
-    scale: "1:28,800",
-    area: "Moravia"
+    scale: "1:28,800"
   },
 
   {
@@ -81,19 +85,16 @@ window.MAPS = [
     year: "1876-78",
     title: "3rd Military Survey – Bohemia",
     link: "https://geolab.cz/en/old-maps/3vm-25",
-    scale: "1:25,000",
-    area: "Bohemia"
-  },
+    scale: "1:25,000"
+  },   
 
   {
     country: ["CZE", "SVK", "UKR"],
     year: "1876-80",
     title: "3rd Military Survey – Czechoslovakia",
     link: "https://geolab.cz/en/old-maps/3vm-75",
-    scale: "1:75,000",
-    area: "Czechoslovakia"
-  },
-
+    scale: "1:75,000"
+  },   
   /* ---- Your maps go above this line ---- */
 
 ];
