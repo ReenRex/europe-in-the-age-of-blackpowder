@@ -4,6 +4,8 @@
    On top: present-day country shapes from data/countries.js. They are invisible
    until you point at a country. Click one to open the panel on the right,
    which lists that country's maps from data/maps.js, oldest first.
+   Pointing at a map in the list outlines its area (from its "area" line,
+   or a named area in data/areas.js); clicking it keeps the area shown.
    ============================================================ */
 
 (function () {
@@ -65,6 +67,47 @@
     return match ? Number(match[0]) : null;
   }
 
+  /* ---------- Areas: data/areas.js and the "area" line of each map ---------- */
+
+  var namedAreas = {};
+  Object.keys(window.AREAS || {}).forEach(function (name) {
+    namedAreas[name.trim().toLowerCase()] = window.AREAS[name];
+  });
+
+  function isNum(x) { return typeof x === "number" && isFinite(x); }
+  function isPoint(p) {
+    return Array.isArray(p) && p.length === 2 && isNum(p[0]) && isNum(p[1]) &&
+      Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180;
+  }
+
+  // Turns an area into a list of shapes, each a list of [latitude, longitude] corners.
+  // Returns null if the area can't be read.
+  function readArea(area, allowName) {
+    if (typeof area === "string") {
+      if (!allowName) return null;
+      var named = namedAreas[area.trim().toLowerCase()];
+      return named === undefined ? null : readArea(named, false);
+    }
+    if (!Array.isArray(area)) return null;
+    // A box: [south, west, north, east]
+    if (area.length === 4 && area.every(isNum)) {
+      var s = Math.min(area[0], area[2]), n = Math.max(area[0], area[2]);
+      var w = Math.min(area[1], area[3]), e = Math.max(area[1], area[3]);
+      if (Math.abs(s) > 90 || Math.abs(n) > 90 || Math.abs(w) > 180 || Math.abs(e) > 180) return null;
+      return [[[s, w], [n, w], [n, e], [s, e]]];
+    }
+    // One shape: [[lat, lng], [lat, lng], ...]
+    if (area.length >= 3 && area.every(isPoint)) return [area];
+    // Several shapes: [ [[lat, lng], ...], [[lat, lng], ...] ]
+    if (area.length && area.every(function (shape) {
+      return Array.isArray(shape) && shape.length >= 3 && shape.every(isPoint);
+    })) return area;
+    return null;
+  }
+
+
+  /* ---------- The list of maps (data/maps.js) ---------- */
+
   var MAPS = [];
   (window.MAPS || []).forEach(function (m, i) {
     var problem = null;
@@ -88,12 +131,25 @@
       console.warn("data/maps.js: entry " + (i + 1) + " is skipped because " + problem + ".", m);
       return;
     }
+
+    var shapes = null;
+    if (m.area !== undefined && m.area !== null && m.area !== "") {
+      shapes = readArea(m.area, true);
+      if (!shapes) {
+        console.warn("data/maps.js: entry " + (i + 1) + " (" + m.title + "): its area " +
+          (typeof m.area === "string" ? JSON.stringify(m.area) + " isn't in data/areas.js" : "couldn't be read") +
+          ", so no area is shown for it.");
+      }
+    }
+
     MAPS.push({
+      shapes: shapes,
       codes: codes,
       year: String(m.year).trim(),
       sortYear: sortYear(m.year),
       title: String(m.title),
       link: String(m.link).trim(),
+      scale: m.scale ? String(m.scale) : "",
       by: m.by ? String(m.by) : "",
       source: m.source ? String(m.source) : ""
     });
@@ -159,6 +215,57 @@
   }
 
 
+  /* ---------- Showing a map's area ---------- */
+
+  var areaStyle = {
+    color: "#a3271f",       // deep red outline
+    weight: 2,
+    opacity: 0.9,
+    fillColor: "#a3271f",
+    fillOpacity: 0.15,
+    interactive: false      // doesn't get in the way of pointing at countries
+  };
+
+  var areaLayer = L.layerGroup().addTo(map);
+  var hoveredMap = null;    // the map being pointed at in the list
+  var pinnedMap = null;     // the map clicked in the list (its area stays shown)
+  var pinnedItem = null;
+
+  function drawAreas() {
+    areaLayer.clearLayers();
+    [pinnedMap, hoveredMap].forEach(function (m, i) {
+      if (!m || !m.shapes || (i === 1 && m === pinnedMap)) return;
+      m.shapes.forEach(function (shape) { L.polygon(shape, areaStyle).addTo(areaLayer); });
+    });
+  }
+
+  function areaBounds(m) {
+    var points = [];
+    m.shapes.forEach(function (shape) { points = points.concat(shape); });
+    return L.latLngBounds(points);
+  }
+
+  function togglePin(m, li) {
+    if (pinnedItem) pinnedItem.classList.remove("active");
+    if (pinnedMap === m) {
+      pinnedMap = pinnedItem = null;
+    } else {
+      pinnedMap = m;
+      pinnedItem = li;
+      li.classList.add("active");
+      map.fitBounds(areaBounds(m), { padding: [30, 30], maxZoom: 9 });
+      // On phones the list is below the map: scroll up so the area can be seen
+      if (isNarrow()) map.getContainer().scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    drawAreas();
+  }
+
+  function clearAreas() {
+    hoveredMap = pinnedMap = pinnedItem = null;
+    drawAreas();
+  }
+
+
   /* ---------- The panel on the right ---------- */
 
   var panel = document.getElementById("map-panel");
@@ -166,30 +273,39 @@
   var panelBody = document.getElementById("panel-body");
 
   function isNarrow() { return window.matchMedia("(max-width: 720px)").matches; }
+  function canHover() { return window.matchMedia("(hover: hover)").matches; }
 
+  // One map in the list: the title (a link), then date, scale, mapmaker and source
   function listItem(m) {
     var li = document.createElement("li");
 
-    var year = document.createElement("span");
-    year.className = "map-year";
-    year.textContent = m.year;
+    if (m.shapes) {
+      li.classList.add("has-area");
+      // Pointing at the map (or reaching its link with the Tab key) shows its area
+      li.addEventListener("mouseenter", function () { hoveredMap = m; drawAreas(); });
+      li.addEventListener("mouseleave", function () { if (hoveredMap === m) { hoveredMap = null; drawAreas(); } });
+      li.addEventListener("focusin", function () { hoveredMap = m; drawAreas(); });
+      li.addEventListener("focusout", function () { if (hoveredMap === m) { hoveredMap = null; drawAreas(); } });
+      // Clicking anywhere except the title keeps the area shown and zooms to it
+      li.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        togglePin(m, li);
+      });
+    }
 
     var link = document.createElement("a");
     link.href = m.link;
     link.target = "_blank";     // opens in a new tab
     link.rel = "noopener";
     link.textContent = m.title;
-
-    li.appendChild(year);
     li.appendChild(link);
 
-    var details = [m.by, m.source].filter(Boolean).join(" · ");
-    if (details) {
-      var meta = document.createElement("span");
-      meta.className = "map-meta";
-      meta.textContent = details;
-      li.appendChild(meta);
-    }
+    var meta = document.createElement("span");
+    meta.className = "map-meta";
+    meta.textContent = [m.year, m.scale ? "Scale " + m.scale : "", m.by, m.source]
+      .filter(Boolean).join(" · ");
+    li.appendChild(meta);
+
     return li;
   }
 
@@ -201,13 +317,19 @@
     restyle(layer);
 
     var list = mapsForCountry(props.code);
+    clearAreas();
     panelTitle.textContent = props.name;
     panelBody.textContent = "";
 
     var count = document.createElement("p");
     count.className = "panel-count";
     if (list.length) {
-      count.textContent = countLabel(list.length) + ", oldest first";
+      count.textContent = countLabel(list.length) + ", oldest first.";
+      if (list.some(function (m) { return m.shapes; })) {
+        count.textContent += canHover()
+          ? " Point at a map to see roughly the area it covers; click it to keep the area shown."
+          : " Tap a map's details (not its title) to see roughly the area it covers.";
+      }
       panelBody.appendChild(count);
       var ol = document.createElement("ol");
       ol.className = "map-list";
@@ -233,6 +355,7 @@
     var previous = selectedLayer;
     selectedLayer = null;
     if (previous) restyle(previous);
+    clearAreas();
     panel.hidden = true;
     map.invalidateSize({ pan: false });
   }

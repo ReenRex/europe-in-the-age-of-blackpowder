@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Area picker – Europe in the Age of Blackpowder</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="lib/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Left-hand menu: the same on every page -->
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <a class="site-name" href="index.html">Europe in the Age of Blackpowder</a>
+        <nav aria-label="Main menu">
+          <ul>
+            <li><a href="maps.html">Maps</a></li>
+            <li><a href="articles.html">Articles</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- This page is a tool for the site's owner. It isn't linked from the menu. -->
+    <main class="content reading picker">
+      <h1>Area picker</h1>
+      <p>Draw the area a map covers, then copy the line this page gives you into that map's entry
+        in <code>data/maps.js</code>. Rough is fine.</p>
+
+      <div class="picker-tools" role="toolbar" aria-label="Drawing tools">
+        <button type="button" id="draw-box">Draw a box</button>
+        <button type="button" id="draw-shape">Draw a shape</button>
+        <button type="button" id="undo-corner" disabled>Undo last corner</button>
+        <button type="button" id="finish-shape" disabled>Finish shape</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <p id="picker-status" class="picker-status" aria-live="polite">Move the map to the area, then choose
+        <strong>Draw a box</strong> or <strong>Draw a shape</strong>.</p>
+
+      <div id="picker-map" role="region" aria-label="Map for drawing an area"></div>
+
+      <h2>Your area</h2>
+      <p>
+        <label for="area-name">Name <span class="note">(optional)</span></label><br>
+        <input type="text" id="area-name" autocomplete="off" placeholder="e.g. Silesia">
+        <br><span class="picker-hint">Give it a name if several maps cover this same area. You then save it once
+        in <code>data/areas.js</code> and use the name in each map.</span>
+      </p>
+
+      <div id="output-plain">
+        <p class="picker-step">Paste this into the map's entry in <code>data/maps.js</code>, for example under its
+          <code>scale:</code> line:</p>
+        <div class="picker-output">
+          <textarea id="out-map-line" readonly rows="3" spellcheck="false"
+            placeholder="Draw an area on the map first."></textarea>
+          <button type="button" class="copy" data-target="out-map-line">Copy</button>
+        </div>
+      </div>
+
+      <div id="output-named" hidden>
+        <p class="picker-step"><strong>1.</strong> Paste this into <code>data/areas.js</code>, just before the
+          closing <code>};</code>:</p>
+        <div class="picker-output">
+          <textarea id="out-area-line" readonly rows="3" spellcheck="false"
+            placeholder="Draw an area on the map first."></textarea>
+          <button type="button" class="copy" data-target="out-area-line">Copy</button>
+        </div>
+        <p class="picker-step"><strong>2.</strong> Then put this line into the entry of each map that covers it,
+          in <code>data/maps.js</code>:</p>
+        <div class="picker-output">
+          <textarea id="out-name-line" readonly rows="1" spellcheck="false"></textarea>
+          <button type="button" class="copy" data-target="out-name-line">Copy</button>
+        </div>
+      </div>
+
+      <h2>Check an area</h2>
+      <p>To see an area that's already in your files, paste its <code>area:</code> line (or type the name of a
+        named area, e.g. <code>Bohemia</code>) and press Show.</p>
+      <div class="picker-output">
+        <textarea id="check-input" rows="2" spellcheck="false" placeholder='area: "Bohemia",'></textarea>
+        <button type="button" id="check-show">Show</button>
+      </div>
+      <p id="check-status" class="picker-hint" aria-live="polite"></p>
+    </main>
+
+  </div>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="lib/maplibre/maplibre-gl.js"></script>
+  <script src="lib/maplibre-gl-leaflet/leaflet-maplibre-gl.js"></script>
+  <script src="data/areas.js"></script>
+  <script src="js/area-picker.js"></script>
+</body>
+</html>

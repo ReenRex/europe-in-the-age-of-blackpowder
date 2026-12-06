@@ -2,20 +2,37 @@
    THE MAP LIST
    Every historical map on the site goes in here, one entry each.
 
-   To add a map, copy this block, paste it inside the [ ] below,
-   and fill it in:
+   To add a map, copy this block, paste it between the two
+   "Your maps go ..." lines further down, and fill it in:
+
+    {
+      country: "CZE",
+      year: 1720,
+      title: "Title of the map",
+      link: "https://...",
+      scale: "1:500,000",
+      area: "Bohemia"
+    },
 
    - country: the 3-letter code of the present-day country it shows
               (list of codes at the bottom of this file).
               For a map covering several countries, list them all:
               country: ["CZE", "SVK", "AUT"],
-   - year:    a number, e.g. 1720. For an approximate date you can
-              write it in quotes, e.g. "c. 1720"; it is still sorted by 1720.
+   - year:    a number, e.g. 1720. Anything more complicated goes in
+              quotes, e.g. "c. 1720" or "1764-68; revised 1780-83";
+              it is sorted by the first year in it.
    - title:   the map's title, in quotes.
    - link:    the full web address of the map, in quotes.
-   - by, source: optional. Delete those lines if you don't need them.
+   - scale, by, source: optional. Delete those lines if you don't need them.
+   - area:    optional. The area the map covers, outlined on the map when
+              someone points at the map in the list. Either:
+                - the name of an area from data/areas.js, e.g. "Bohemia", or
+                - a line copied from the area picker page (area-picker.html
+                  on your site), where you draw the area yourself.
 
    Keep the comma after each closing } and the quotes around text.
+   Anything between slash-star and star-slash (like this note) is ignored
+   by the site, so never put a map inside one.
    Order doesn't matter: each country's list is sorted by year automatically.
    ============================================================ */
 
@@ -28,7 +45,8 @@ window.MAPS = [
     year: "1764-68; revised 1780-83",
     title: "1st Military Survey – Bohemia",
     link: "https://geolab.cz/en/old-maps/1vm-ce",
-    scale: "1:28,800"
+    scale: "1:28,800",
+    area: "Bohemia"
   },
 
   {
@@ -36,15 +54,8 @@ window.MAPS = [
     year: "1764-68; revised 1780-83",
     title: "1st Military Survey – Moravia",
     link: "https://geolab.cz/en/old-maps/1vm-mo",
-    scale: "1:28,800"
-  },
-
-  {
-    country: ["CZE", "POL"],
-    year: "1764-68; revised 1780-83",
-    title: "1st Military Survey – Silesia",
-    link: "https://geolab.cz/en/old-maps/1vm-sl",
-    scale: "1:28,800"
+    scale: "1:28,800",
+    area: "Moravia"
   },
 
   {
@@ -52,7 +63,8 @@ window.MAPS = [
     year: "1836-52",
     title: "2nd Military Survey – Bohemia",
     link: "https://geolab.cz/en/old-maps/2vm-ce",
-    scale: "1:28,800"
+    scale: "1:28,800",
+    area: "Bohemia"
   },
 
   {
@@ -60,7 +72,8 @@ window.MAPS = [
     year: "1836-52",
     title: "2nd Military Survey – Moravia",
     link: "https://geolab.cz/en/old-maps/2vm-mo",
-    scale: "1:28,800"
+    scale: "1:28,800",
+    area: "Moravia"
   },
 
   {
@@ -68,16 +81,19 @@ window.MAPS = [
     year: "1876-78",
     title: "3rd Military Survey – Bohemia",
     link: "https://geolab.cz/en/old-maps/3vm-25",
-    scale: "1:25,000"
-  },   
+    scale: "1:25,000",
+    area: "Bohemia"
+  },
 
   {
     country: ["CZE", "SVK", "UKR"],
     year: "1876-80",
     title: "3rd Military Survey – Czechoslovakia",
     link: "https://geolab.cz/en/old-maps/3vm-75",
-    scale: "1:75,000"
-  },   
+    scale: "1:75,000",
+    area: "Czechoslovakia"
+  },
+
   /* ---- Your maps go above this line ---- */
 
 ];

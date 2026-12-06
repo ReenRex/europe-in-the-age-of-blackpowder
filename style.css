@@ -188,23 +188,30 @@ p { margin: 0 0 1rem; }
   padding: 0;
 }
 
-/* One map in the list: year on the left, title and details on the right */
+/* One map in the list: title on the first line, date and scale below */
 .map-list li {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  column-gap: 0.6rem;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0.5rem;
+  margin: 0 -0.5rem;
   line-height: 1.4;
   border-bottom: 1px solid #eaecf0;
 }
 .map-list li:last-child { border-bottom: none; }
 
-.map-year { font-variant-numeric: tabular-nums; }
+/* Maps with an area: pointing at one tints it to match the outline on the map */
+.map-list li.has-area { cursor: pointer; }
+.map-list li.has-area:hover,
+.map-list li.has-area:focus-within { background: #f8eeec; }
+.map-list li.active {
+  background: #f3e1de;
+  box-shadow: inset 3px 0 0 #a3271f;   /* red bar on the left: area kept shown */
+}
 
 .map-meta {
-  grid-column: 2;
+  display: block;
+  margin-top: 0.1rem;
   font-size: 0.875rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .panel-empty { color: var(--muted); font-style: italic; }
@@ -229,6 +236,85 @@ body.using-keyboard .leaflet-container:focus { outline: 2px solid var(--link); o
   box-shadow: none;
   padding: 0.15rem 0.5rem;
 }
+
+/* ---------- Area picker page (area-picker.html) ---------- */
+
+.content.picker { max-width: 60rem; }
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: #f4f4f4;
+  padding: 0 0.2em;
+}
+
+.picker-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.picker button {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.8rem;
+  min-height: 2.4rem;
+  background: #f8f9fa;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.picker button:hover:not(:disabled) { background: #eaecf0; }
+.picker button:disabled { color: #a2a9b1; cursor: default; }
+.picker button.on {
+  background: #f3e1de;
+  border-color: #a3271f;
+  box-shadow: inset 0 0 0 1px #a3271f;
+}
+.picker button:focus-visible,
+.picker input:focus-visible,
+.picker textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+
+.picker-status { min-height: 1.6em; }
+
+#picker-map {
+  height: 60vh;
+  min-height: 360px;
+  border: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+
+.picker input[type="text"] {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  width: min(100%, 20rem);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  margin: 0.25rem 0;
+}
+
+.picker-hint { font-size: 0.9rem; color: var(--muted); }
+.picker-step { margin-bottom: 0.4rem; }
+
+.picker-output {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.picker-output textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  resize: vertical;
+}
+
 
 /* ---------- Phones and narrow windows ---------- */
 
