@@ -40,10 +40,6 @@ window.MAPS = [
 
   /* ---- Your maps go below this line ---- */
 
-window.MAPS = [
-
-  /* ---- Your maps go below this line ---- */
-
   {
     country: "CZE",
     year: "1764-68; revised 1780-83",
