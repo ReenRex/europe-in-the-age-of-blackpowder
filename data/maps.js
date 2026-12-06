@@ -104,7 +104,7 @@ window.MAPS = [
   },
    
   {
-    country: ["POL", "LTU", "BLR"],
+    country: ["POL", "LTU"],
     year: "1822-39",
     title: "Topographic Map of the Kingdom of Poland",
     link: "https://bg.uwb.edu.pl/TKKP/?id=Nawigator",
