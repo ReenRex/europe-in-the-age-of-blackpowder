@@ -103,6 +103,16 @@ window.MAPS = [
     area: "Czechoslovakia"
   },
 
+  {
+    country: "ROU",
+    year: 1864,
+    title: "Charta României Meridionale – Wallachia",
+    link: "https://iliemihai.github.io/harta-1864/",
+    download: "http://igrek.amzp.pl/mapindex.php?cat=CHRM057K&listtype=standard&listsort=sortoption1",
+    scale: "1:57,600",
+    area: "Wallachia"
+  },
+
   /* ---- Your maps go above this line ---- */
 
 ];
