@@ -102,7 +102,16 @@ window.MAPS = [
     scale: "1:75,000",
     area: "Czechoslovakia"
   },
-
+   
+  {
+    country: ["POL", "LTU", "BLR"],
+    year: "1822-39",
+    title: "Topographic Map of the Kingdom of Poland",
+    link: "https://bg.uwb.edu.pl/TKKP/?id=Nawigator",
+    scale: "1:126,000",
+    area: "Kingdom of Poland"
+  },
+   
   {
     country: "ROU",
     year: 1864,
