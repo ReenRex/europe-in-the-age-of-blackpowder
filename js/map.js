@@ -149,6 +149,7 @@
       sortYear: sortYear(m.year),
       title: String(m.title),
       link: String(m.link).trim(),
+      download: m.download && /^https?:\/\//i.test(String(m.download).trim()) ? String(m.download).trim() : "",
       scale: m.scale ? String(m.scale) : "",
       by: m.by ? String(m.by) : "",
       source: m.source ? String(m.source) : ""
@@ -304,6 +305,17 @@
     meta.className = "map-meta";
     meta.textContent = [m.year, m.scale ? "Scale " + m.scale : "", m.by, m.source]
       .filter(Boolean).join(" · ");
+    // Optional second link, where the sheets can be downloaded
+    if (m.download) {
+      meta.appendChild(document.createTextNode(" · "));
+      var dl = document.createElement("a");
+      dl.href = m.download;
+      dl.target = "_blank";
+      dl.rel = "noopener";
+      dl.className = "map-download";
+      dl.textContent = "Download sheets";
+      meta.appendChild(dl);
+    }
     li.appendChild(meta);
 
     return li;
