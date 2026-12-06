@@ -40,6 +40,14 @@ window.MAPS = [
   },
 
   {
+    country: ["CZE", "POL"],
+    year: "1764-68; revised 1780-83",
+    title: "1st Military Survey – Silesia",
+    link: "https://geolab.cz/en/old-maps/1vm-sl",
+    scale: "1:28,800"
+  },
+
+  {
     country: "CZE",
     year: "1836-52",
     title: "2nd Military Survey – Bohemia",
