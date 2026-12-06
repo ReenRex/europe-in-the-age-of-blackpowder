@@ -41,6 +41,15 @@ window.MAPS = [
   /* ---- Your maps go below this line ---- */
 
   {
+    country: ["BEL", "LUX", "NLD", "DEU", "FRA"],
+    year: "1771-78",
+    title: "Ferraris Map – Cabinet Map of the Austrian Netherlands",
+    link: "https://commons.wikimedia.org/wiki/Category:Full_size_Ferraris_maps_of_Belgium",
+    scale: "1:11,520",
+    area: "Austrian Netherlands and Liège"
+  },
+   
+  {
     country: "CZE",
     year: "1764-68; revised 1780-83",
     title: "1st Military Survey – Bohemia",
