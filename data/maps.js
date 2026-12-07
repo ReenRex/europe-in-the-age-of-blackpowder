@@ -131,6 +131,15 @@ window.MAPS = [
     area: "Wallachia"
   },
 
+  {
+    country: "FRA",
+    year: "1825-66",
+    title: "Carte de l'État-Major – survey minutes (SCAN EM 40K)",
+    link: "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_SCAN-EM-40K",
+    scale: "1:40,000",
+    area: "France (mainland and Corsica)"
+  },
+
   /* ---- Your maps go above this line ---- */
 
 ];
