@@ -140,6 +140,16 @@ window.MAPS = [
     area: "France (mainland and Corsica)"
   },
 
+  {
+    country: "ITA",
+    year: 1833,
+    title: "Carta topografica del Regno Lombardo-Veneto",
+    link: "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~376707~90142836:Composite--A--2---H--4-Carta-Topogr?sort=Pub_List_No_InitialSort%2CPub_Date%2CPub_List_No%2CSeries_No",
+    download: "https://www.davidrumsey.com/luna/servlet/view/search?sort=Pub_List_No_InitialSort%2CPub_Date%2CPub_List_No%2CSeries_No&q=Topographische+Karte+des+Lombardisch-Venetianischen+Konigreichs&annotSearch=",
+    scale: "1:86,400",
+    area: "Lombardy-Venetia"
+  },
+
   /* ---- Your maps go above this line ---- */
 
 ];
