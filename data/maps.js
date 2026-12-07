@@ -41,7 +41,7 @@ window.MAPS = [
   /* ---- Your maps go below this line ---- */
 
   {
-    country: ["BEL", "LUX", "NLD", "DEU", "FRA"],
+    country: ["BEL", "LUX", "NLD", "DEU"],
     year: "1771-78",
     title: "Ferraris Map – Cabinet Map of the Austrian Netherlands",
     link: "https://commons.wikimedia.org/wiki/Category:Full_size_Ferraris_maps_of_Belgium",
